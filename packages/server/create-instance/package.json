@@ -1,0 +1,5 @@
+{
+  "main": "dist/emotion-server-create-instance.cjs.js",
+  "module": "dist/emotion-server-create-instance.esm.js",
+  "types": "../types/create-instance"
+}

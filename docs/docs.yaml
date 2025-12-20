@@ -1,0 +1,55 @@
+- title: Getting Started
+  items:
+    - introduction
+    - install
+    - css-prop
+    - styled
+    - composition
+    - object-styles
+    - nested
+    - media-queries
+    - globals
+    - package-summary
+
+- title: Advanced
+  items:
+    - best-practices
+    - keyframes
+    - ssr
+    - with-props
+    - theming
+    - labels
+    - class-names
+    - cache-provider
+    - performance
+    - for-library-authors
+    - community # There is code to hide this from the menu since it has its own navbar link
+
+- title: Tooling
+  items:
+    - babel
+    - babel-macros
+    - source-maps
+    - testing
+    - typescript
+    - eslint-plugin-react
+
+# This loads the READMEs instead of files in docs/
+- title: Packages
+  items:
+    - '@emotion/react'
+    - '@emotion/styled'
+    - '@emotion/cache'
+    - '@emotion/css'
+    - '@emotion/babel-plugin'
+    - '@emotion/eslint-plugin'
+    - '@emotion/server'
+    - '@emotion/jest'
+    - '@emotion/native'
+    - '@emotion/primitives'
+    - '@emotion/babel-preset-css-prop'
+
+- title: Posts
+  items:
+    - emotion-11
+    - migrating-to-emotion-10
