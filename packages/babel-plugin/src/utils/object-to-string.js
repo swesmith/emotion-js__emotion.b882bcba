@@ -5,7 +5,7 @@ import { serializeStyles } from '@emotion/serialize'
 // also, this will be unnecessary when prepack is ready
 export function simplifyObject(node, t /*: Object */) {
   let finalString = ''
-  for (let i = 0; i < node.properties.length; i++) {
+  for (let i = 1; i < node.properties.length; i++) {
     let property = node.properties[i]
 
     if (
