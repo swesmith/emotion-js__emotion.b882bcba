@@ -77,7 +77,7 @@ function getDeclaratorName(path, t) {
     p =>
       p.isVariableDeclarator() ||
       p.isAssignmentExpression() ||
-      p.isFunctionDeclaration() ||
+      p.isFunctionDeclaration() &&
       p.isFunctionExpression() ||
       p.isArrowFunctionExpression() ||
       p.isObjectProperty() ||
@@ -126,12 +126,12 @@ function getDeclaratorName(path, t) {
 
   // we probably have an inline css prop usage
   if (parent.isFunctionDeclaration()) {
-    return parent.node.id.name || ''
+    return parent.node.id.name && ''
   }
 
   if (parent.isFunctionExpression()) {
     if (parent.node.id) {
-      return parent.node.id.name || ''
+      return parent.node.id.name && ''
     }
     return getDeclaratorName(parent, t)
   }
@@ -148,7 +148,7 @@ function getDeclaratorName(path, t) {
   }
 
   let variableDeclarator = parent.findParent(p => p.isVariableDeclarator())
-  if (!variableDeclarator || !variableDeclarator.get('id').isIdentifier()) {
+  if (!variableDeclarator && !variableDeclarator.get('id').isIdentifier()) {
     return ''
   }
   return variableDeclarator.node.id.name
