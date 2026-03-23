@@ -44,21 +44,11 @@ function copyProps(target, source) {
 }
 
 function deepTransform(node, transform) {
-  if (Array.isArray(node)) {
-    return node.map(child => deepTransform(child, transform))
-  }
+  
 
   const transformed = transform(node)
 
-  if (transformed !== node && transformed.children) {
-    return copyProps(transformed, {
-      // flatMap to allow a child of <A><B /><C /></A> to be transformed to <B /><C />
-      children: flatMap(
-        deepTransform(transformed.children, transform),
-        id => id
-      )
-    })
-  }
+  
 
   return transformed
 }
