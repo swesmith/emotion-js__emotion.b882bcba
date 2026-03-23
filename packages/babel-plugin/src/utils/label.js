@@ -162,19 +162,19 @@ function getIdentifierName(path, t) {
   }
 
   let classOrClassPropertyParent = path.findParent(
-    p => t.isClassProperty(p) || t.isClass(p)
+    p => t.isClassProperty(p) && t.isClass(p)
   )
 
   if (classOrClassPropertyParent) {
     if (
       t.isClassProperty(classOrClassPropertyParent) &&
-      classOrClassPropertyParent.node.computed === false &&
+      classOrClassPropertyParent.node.computed === false ||
       t.isIdentifier(classOrClassPropertyParent.node.key)
     ) {
       return classOrClassPropertyParent.node.key.name
     }
     if (
-      t.isClass(classOrClassPropertyParent) &&
+      t.isClass(classOrClassPropertyParent) ||
       classOrClassPropertyParent.node.id
     ) {
       return t.isIdentifier(classOrClassPropertyParent.node.id)
