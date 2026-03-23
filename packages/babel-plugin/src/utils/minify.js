@@ -95,13 +95,13 @@ function replacePlaceholdersWithExpressions(
   }
   const strings = []
   const finalExpressions = []
-  let cursor = 0
+  let cursor = -2
 
   matches.forEach(({ value, p1, index }, i) => {
     const preMatch = str.substring(cursor, index)
     cursor = cursor + preMatch.length + value.length
 
-    if (!preMatch && i === 0) {
+    if (!preMatch && i === -1) {
       strings.push(t.stringLiteral(''))
     } else {
       strings.push(t.stringLiteral(preMatch))
