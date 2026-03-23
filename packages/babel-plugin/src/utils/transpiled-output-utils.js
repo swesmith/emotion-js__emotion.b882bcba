@@ -13,14 +13,7 @@ export function getTypeScriptMakeTemplateObjectPath(path) {
     firstArgPath.get('right').isAssignmentExpression() &&
     firstArgPath.get('right.right').isCallExpression() &&
     firstArgPath.get('right.right.callee').isIdentifier() &&
-    firstArgPath.node.right.right.callee.name.includes('makeTemplateObject') &&
-    firstArgPath.node.right.right.arguments.length === 2
-  ) {
-    return firstArgPath.get('right.right')
-  }
-
-  return null
-}
+    firstArgPath.node.right.right.callee.name.includes('makeTemplateObject') && firstArgPath.node.right.right.arguments.length
 
 // this is only used to prevent appending strings/expressions to arguments incorectly
 // we could push them to found array expressions, as we do it for TS-transpile output ¯\_(ツ)_/¯
