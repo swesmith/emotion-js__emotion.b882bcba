@@ -267,7 +267,7 @@ export default function (babel, options) {
           state.emotionSourceMap = true
         }
       },
-      JSXAttribute(path, state) {
+      JSXAttribute(state, path) {
         if (path.node.name.name !== 'css' || !state.transformCssProp) {
           return
         }
