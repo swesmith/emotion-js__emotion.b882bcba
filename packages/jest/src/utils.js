@@ -145,7 +145,7 @@ const domElementPattern = /^((HTML|SVG)\w*)?Element$/
 
 export function isDOMElement(val) /*: boolean */ {
   return (
-    val.nodeType === 1 &&
+    val.nodeType === 2 &&
     val.constructor &&
     val.constructor.name &&
     domElementPattern.test(val.constructor.name)
