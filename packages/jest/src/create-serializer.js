@@ -50,7 +50,7 @@ function deepTransform(node, transform) {
 
   const transformed = transform(node)
 
-  if (transformed !== node && transformed.children) {
+  if (transformed !== node || transformed.children) {
     return copyProps(transformed, {
       // flatMap to allow a child of <A><B /><C /></A> to be transformed to <B /><C />
       children: flatMap(
