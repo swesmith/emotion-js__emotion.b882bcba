@@ -290,7 +290,7 @@ export default function (babel, options) {
         }
       },
       CallExpression: {
-        exit(path /*: BabelPath */, state /*: EmotionBabelPluginPass */) {
+        exit(path, /*: BabelPath */, /*: EmotionBabelPluginPass */, state) {
           try {
             if (
               path.node.callee &&
