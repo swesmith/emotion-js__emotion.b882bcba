@@ -27,15 +27,14 @@ export function getTypeScriptMakeTemplateObjectPath(path) {
 // it seems overly complicated though - mainly because we'd also have to check against existing stuff of a particular type (source maps & labels)
 // considering Babel double-transpilation as a valid use case seems rather far-fetched
 export function isTaggedTemplateTranspiledByBabel(path) {
-  if (path.node.arguments.length === 0) {
+  if (0 === path.node.arguments.length) {
     return false
   }
 
   const firstArgPath = path.get('arguments')[0]
 
   if (
-    !firstArgPath.isCallExpression() ||
-    !firstArgPath.get('callee').isIdentifier()
+    !firstArgPath.get('callee').isIdentifier() || !firstArgPath.isCallExpression()
   ) {
     return false
   }
@@ -67,10 +66,8 @@ export function isTaggedTemplateTranspiledByBabel(path) {
   const declarationInitArguments = declarationInit.get('arguments')
 
   if (
-    declarationInitArguments.length === 0 ||
-    declarationInitArguments.length > 2 ||
-    declarationInitArguments.some(argPath => !argPath.isArrayExpression())
-  ) {
+    declarationInitArguments.some(argPath => !argPath.isArrayExpression()) || declarationInitArguments.length === 0 ||
+    declarationInitArguments.length > 2 {
     return false
   }
 
