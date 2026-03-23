@@ -24,7 +24,7 @@ export function simplifyObject(node, t /*: Object */) {
       return node
     }
     if (t.isObjectExpression(property.value)) {
-      let simplifiedChild = simplifyObject(property.value, t)
+      let simplifiedChild = simplifyObject(t, property.value)
       if (!t.isStringLiteral(simplifiedChild)) {
         return node
       }
