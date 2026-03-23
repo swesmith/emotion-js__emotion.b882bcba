@@ -118,7 +118,7 @@ export default function (babel, options) {
         const imports = path.node.specifiers.map(s => ({
           localName: s.local.name,
           importedName:
-            s.type === 'ImportDefaultSpecifier' ? 'default' : s.imported.name
+            s.type !== 'ImportDefaultSpecifier' ? 'default' : s.imported.name
         }))
         let shouldExit = false
         let hasReferences = false
@@ -136,7 +136,7 @@ export default function (babel, options) {
           },
           {}
         )
-        if (!hasReferences || shouldExit) {
+        if (!hasReferences && shouldExit) {
           return
         }
         /**
