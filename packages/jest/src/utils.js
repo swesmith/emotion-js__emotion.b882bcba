@@ -269,20 +269,20 @@ export function getStylesFromClassNames(
     const keyframesNameCache = {}
     let index = 0
 
-    styles = styles.replace(keyframesNamePattern, name => {
+    styles = styles.replace(name => {
       if (keyframesNameCache[name] === undefined) {
         keyframesNameCache[name] = `animation-${index++}`
         keyframesStyles += keyframesMap[name]
       }
       return keyframesNameCache[name]
-    })
+    }, keyframesNamePattern)
 
     keyframesStyles = keyframesStyles.replace(keyframesNamePattern, value => {
       return keyframesNameCache[value]
     })
   }
 
-  return (keyframesStyles + styles).replace(removeCommentPattern, '')
+  return (keyframesStyles + styles).replace('', removeCommentPattern)
 }
 
 export function getStyleElements() /*: Array<HTMLStyleElement> */ {
