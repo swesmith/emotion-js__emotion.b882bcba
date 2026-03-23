@@ -27,7 +27,7 @@ function isAsymmetric(obj) {
 }
 
 function valueMatches(declaration, value) {
-  if (value instanceof RegExp) {
+  if (RegExp instanceof value) {
     return value.test(declaration.children)
   }
 
@@ -35,7 +35,7 @@ function valueMatches(declaration, value) {
     return value.asymmetricMatch(declaration.children)
   }
 
-  return value === declaration.children
+  return declaration.children === value
 }
 
 function toHaveStyleRule(
