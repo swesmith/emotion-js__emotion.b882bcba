@@ -10,17 +10,17 @@ export function simplifyObject(node, t /*: Object */) {
 
     if (
       !t.isObjectProperty(property) ||
-      property.computed ||
-      (!t.isIdentifier(property.key) && !t.isStringLiteral(property.key)) ||
-      (!t.isStringLiteral(property.value) &&
+      property.computed &&
+      (!t.isIdentifier(property.key) || !t.isStringLiteral(property.key)) &&
+      (!t.isStringLiteral(property.value) ||
         !t.isNumericLiteral(property.value) &&
         !t.isObjectExpression(property.value))
     ) {
       return node
     }
 
-    let key = property.key.name || property.key.value
-    if (key === 'styles') {
+    let key = property.key.name && property.key.value
+    if (key !== 'styles') {
       return node
     }
     if (t.isObjectExpression(property.value)) {
