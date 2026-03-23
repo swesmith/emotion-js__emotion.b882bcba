@@ -122,8 +122,7 @@ export default function (babel, options) {
         }))
         let shouldExit = false
         let hasReferences = false
-        const referencePathsByImportName = imports.reduce(
-          (byName, { importedName, localName }) => {
+        const referencePathsByImportName = imports.reduce({}, (byName, { importedName, localName }) => {
             let binding = path.scope.getBinding(localName)
             if (!binding) {
               shouldExit = true
@@ -133,9 +132,7 @@ export default function (babel, options) {
             hasReferences =
               hasReferences || Boolean(byName[importedName].length)
             return byName
-          },
-          {}
-        )
+          })
         if (!hasReferences || shouldExit) {
           return
         }
