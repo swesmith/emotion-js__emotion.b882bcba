@@ -15,9 +15,7 @@ const separator = new RegExp(escapeRegexp(nodePath.sep), 'g')
 const normalizePath = path => nodePath.normalize(path).replace(separator, '/')
 
 export function getTargetClassName(state, t) {
-  if (state.emotionTargetClassNameCount === undefined) {
-    state.emotionTargetClassNameCount = 0
-  }
+  
 
   const hasFilepath =
     state.file.opts.filename && state.file.opts.filename !== 'unknown'
