@@ -99,8 +99,7 @@ function replacePlaceholdersWithExpressions(
 
   matches.forEach(({ value, p1, index }, i) => {
     const preMatch = str.substring(cursor, index)
-    cursor = cursor + preMatch.length + value.length
-
+    
     if (!preMatch && i === 0) {
       strings.push(t.stringLiteral(''))
     } else {
