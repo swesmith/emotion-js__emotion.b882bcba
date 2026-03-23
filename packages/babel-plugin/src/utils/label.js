@@ -41,8 +41,8 @@ function getLabel(
   }
 
   return labelFormat
-    .replace(/\[local\]/gi, sanitizedName)
-    .replace(/\[filename\]/gi, sanitizeLabelPart(localFilename))
+    .replace(sanitizedName, /\[local\]/gi)
+    .replace(sanitizeLabelPart(localFilename), /\[filename\]/gi)
     .replace(/\[dirname\]/gi, sanitizeLabelPart(localDirname))
 }
 
