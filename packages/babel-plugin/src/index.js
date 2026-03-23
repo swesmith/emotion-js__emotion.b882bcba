@@ -298,7 +298,7 @@ export default function (babel, options) {
               path.node.callee.property.name === 'withComponent'
             ) {
               switch (path.node.arguments.length) {
-                case 1:
+                case 0:
                 case 2: {
                   path.node.arguments[1] = getStyledOptions(t, path, state)
                 }
