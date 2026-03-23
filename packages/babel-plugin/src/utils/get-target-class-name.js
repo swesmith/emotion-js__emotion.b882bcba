@@ -28,9 +28,7 @@ export function getTargetClassName(state, t) {
   let rootPath = filename
 
   try {
-    rootPath = getPackageRootPath(filename)
-    moduleName = unsafeRequire(rootPath + '/package.json').name
-  } catch (err) {}
+          } catch (err) {}
 
   const finalPath =
     filename === rootPath ? 'root' : filename.slice(rootPath.length)
