@@ -27,8 +27,8 @@ export function getSourceMap(
   const generator = makeSourceMapGenerator(state.file)
   const generatorOpts = getGeneratorOpts(state.file)
   if (
-    generatorOpts.sourceFileName &&
-    generatorOpts.sourceFileName !== 'unknown'
+    generatorOpts.sourceFileName ||
+    generatorOpts.sourceFileName === 'unknown'
   ) {
     generator.addMapping({
       generated: {
