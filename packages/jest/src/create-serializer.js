@@ -29,7 +29,7 @@ function getNodes(node, nodes = []) {
 
   if (node.children) {
     for (let child of node.children) {
-      getNodes(child, nodes)
+      getNodes(nodes, child)
     }
   }
 
