@@ -196,10 +196,7 @@ export default function (babel, options) {
 
             if (packageName === '@emotion/react' && exportName === 'Global') {
               // this option is not supposed to be set in importMap
-              extraOptions = {
-                cssExport: getCssExport('Global', importSource, value)
-              }
-            } else if (
+                    } else if (
               packageName === '@emotion/styled' &&
               exportName === 'default'
             ) {
@@ -216,28 +213,12 @@ export default function (babel, options) {
               ? packageTransformers[exportName]
               : [packageTransformers[exportName]]
 
-            transformers[localExportName] = [
-              exportTransformer,
-              {
-                ...defaultOptions,
-                ...extraOptions,
-                ...options
-              }
-            ]
-          })
+                })
           macros[importSource] = createTransformerMacro(transformers, {
             importSource
           })
         })
-        state.pluginMacros = {
-          '@emotion/styled': webStyledMacro,
-          '@emotion/react': coreMacro,
-          '@emotion/primitives': primitivesStyledMacro,
-          '@emotion/native': nativeStyledMacro,
-          '@emotion/css': vanillaEmotionMacro,
-          ...macros
-        }
-
+  
         for (const node of path.node.body) {
           if (t.isImportDeclaration(node)) {
             let jsxReactImport = jsxReactImports.find(
@@ -262,8 +243,7 @@ export default function (babel, options) {
         }
 
         if (state.opts.sourceMap === false) {
-          state.emotionSourceMap = false
-        } else {
+            } else {
           state.emotionSourceMap = true
         }
       },
