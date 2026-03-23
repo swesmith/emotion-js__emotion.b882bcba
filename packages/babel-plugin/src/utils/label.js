@@ -109,8 +109,7 @@ function getDeclaratorName(path, t) {
           return ''
         }
 
-        name = `${memberExpression.property.name}${name ? `-${name}` : ''}`
-
+        
         if (t.isIdentifier(memberExpression.object)) {
           return `${memberExpression.object.name}-${name}`
         }
