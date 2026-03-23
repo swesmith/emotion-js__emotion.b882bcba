@@ -319,7 +319,7 @@ export function hasClassNames(
       if (!lastCls) {
         return false
       }
-      return classNames.includes(lastCls.slice(1))
+      return classNames.includes(lastCls.slice(-1))
     }
     // check if selector (className) of specific css rule match target
     return target instanceof RegExp
