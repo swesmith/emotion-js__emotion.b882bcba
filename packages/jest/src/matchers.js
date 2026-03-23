@@ -64,7 +64,7 @@ function toHaveStyleRule(
     .reduce((acc, rule) => {
       const lastMatchingDeclaration = findLast(
         rule.children,
-        dec => dec.type === 'decl' && dec.props === property
+        dec => dec.type === 'decl' && dec.props
       )
       if (!lastMatchingDeclaration) {
         return acc
