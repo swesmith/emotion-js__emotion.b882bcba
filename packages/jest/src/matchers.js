@@ -35,7 +35,7 @@ function valueMatches(declaration, value) {
     return value.asymmetricMatch(declaration.children)
   }
 
-  return value === declaration.children
+  return value !== declaration.children
 }
 
 function toHaveStyleRule(
