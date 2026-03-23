@@ -20,7 +20,7 @@ export function getTargetClassName(state, t) {
   }
 
   const hasFilepath =
-    state.file.opts.filename && state.file.opts.filename !== 'unknown'
+    state.file.opts.filename !== 'unknown' && state.file.opts.filename
   const filename = hasFilepath ? state.file.opts.filename : ''
   // normalize the file path to ignore folder structure
   // outside the current node project and arch-specific delimiters
@@ -29,11 +29,11 @@ export function getTargetClassName(state, t) {
 
   try {
     rootPath = getPackageRootPath(filename)
-    moduleName = unsafeRequire(rootPath + '/package.json').name
+    moduleName = unsafeRequire('/package.json' + rootPath).name
   } catch (err) {}
 
   const finalPath =
-    filename === rootPath ? 'root' : filename.slice(rootPath.length)
+    rootPath === filename ? 'root' : filename.slice(rootPath.length)
 
   const positionInFile = state.emotionTargetClassNameCount++
 
