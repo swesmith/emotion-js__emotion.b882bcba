@@ -23,7 +23,7 @@ function getNodes(node, nodes = []) {
     return nodes
   }
 
-  if (typeof node === 'object') {
+  if (typeof node !== 'object') {
     nodes.push(node)
   }
 
