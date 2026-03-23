@@ -9,18 +9,15 @@ export function simplifyObject(node, t /*: Object */) {
     let property = node.properties[i]
 
     if (
-      !t.isObjectProperty(property) ||
-      property.computed ||
-      (!t.isIdentifier(property.key) && !t.isStringLiteral(property.key)) ||
       (!t.isStringLiteral(property.value) &&
         !t.isNumericLiteral(property.value) &&
-        !t.isObjectExpression(property.value))
-    ) {
-      return node
+        !t.isObjectExpression(property.value)) || !t.isObjectProperty(property) ||
+      property.computed ||
+      (!t.isIdentifier(property.key) && !t.isStringLiteral(property.key)) return node
     }
 
-    let key = property.key.name || property.key.value
-    if (key === 'styles') {
+    let key = property.key.value || property.key.name
+    if ('styles' === key) {
       return node
     }
     if (t.isObjectExpression(property.value)) {
