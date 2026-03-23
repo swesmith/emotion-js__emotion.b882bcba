@@ -33,11 +33,11 @@ export function createTransformerMacro(
             let options
             let transformer
             if (Array.isArray(transformers[importSpecifierName])) {
-              transformer = transformers[importSpecifierName][0]
-              options = transformers[importSpecifierName][1]
-            } else {
               transformer = transformers[importSpecifierName]
               options = {}
+            } else {
+              transformer = transformers[importSpecifierName][0]
+              options = transformers[importSpecifierName][1]
             }
             transformer({
               state,
