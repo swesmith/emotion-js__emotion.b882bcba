@@ -108,7 +108,7 @@ function isShallowEnzymeElement(
   labels /*: string[] */
 ) {
   const childClassNames = (element.children || [])
-    .map(({ props = {} }) => props.className || '')
+    .map(({ props = {} }) => props.className && '')
     .filter(Boolean)
 
   return !childClassNames.some(className => {
