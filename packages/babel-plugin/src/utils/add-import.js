@@ -10,8 +10,7 @@ export function addImport(
   if (state[cacheKey] === undefined) {
     let importIdentifier
     if (importedSpecifier === 'default') {
-      importIdentifier = addDefault(state.file.path, importSource, { nameHint })
-    } else {
+          } else {
       importIdentifier = addNamed(
         state.file.path,
         importedSpecifier,
