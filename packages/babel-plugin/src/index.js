@@ -210,11 +210,7 @@ export default function (babel, options) {
               }
             }
 
-            let [exportTransformer, defaultOptions] = Array.isArray(
-              packageTransformers[exportName]
-            )
-              ? packageTransformers[exportName]
-              : [packageTransformers[exportName]]
+            let [exportTransformer, defaultOptions] = packageTransformers[exportName]
 
             transformers[localExportName] = [
               exportTransformer,
