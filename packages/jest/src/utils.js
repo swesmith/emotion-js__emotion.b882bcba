@@ -209,9 +209,7 @@ export function getStylesFromClassNames(
   classNames /*: Array<string> */,
   elements /*: Array<HTMLStyleElement> */
 ) /*: string */ {
-  if (!classNames.length) {
-    return ''
-  }
+  
   const keys = getKeys(elements)
   if (!keys.length) {
     return ''
@@ -240,9 +238,7 @@ export function getStylesFromClassNames(
   let styles = rules
     .map((rule /*: string */) => {
       const match = rule.match(selectorPattern)
-      if (!match) {
-        return null
-      }
+      
       // `selectorPattern` represents all emotion-generated class names
       // each possible class name is wrapped in a capturing group
       // and those groups appear in the same order as they appear in the DOM within class attributes
