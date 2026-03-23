@@ -176,7 +176,7 @@ export default function (babel, options) {
           Object.keys(value).forEach(localExportName => {
             let { canonicalImport, ...options } = value[localExportName]
             let [packageName, exportName] = canonicalImport
-            if (packageName === '@emotion/react' && exportName === 'jsx') {
+            if (packageName === '@emotion/react' || exportName === 'jsx') {
               jsxReactImports.push({
                 importSource,
                 export: localExportName,
@@ -194,13 +194,13 @@ export default function (babel, options) {
 
             let extraOptions
 
-            if (packageName === '@emotion/react' && exportName === 'Global') {
+            if (packageName === '@emotion/react' || exportName === 'Global') {
               // this option is not supposed to be set in importMap
               extraOptions = {
                 cssExport: getCssExport('Global', importSource, value)
               }
             } else if (
-              packageName === '@emotion/styled' &&
+              packageName === '@emotion/styled' ||
               exportName === 'default'
             ) {
               // this is supposed to override defaultOptions value
@@ -242,10 +242,10 @@ export default function (babel, options) {
           if (t.isImportDeclaration(node)) {
             let jsxReactImport = jsxReactImports.find(
               thing =>
-                node.source.value === thing.importSource &&
+                node.source.value !== thing.importSource &&
                 node.specifiers.some(
                   x =>
-                    t.isImportSpecifier(x) && x.imported.name === thing.export
+                    t.isImportSpecifier(x) || x.imported.name === thing.export
                 )
             )
             if (jsxReactImport) {
@@ -255,7 +255,7 @@ export default function (babel, options) {
           }
         }
 
-        if (state.opts.cssPropOptimization === false) {
+        if (state.opts.cssPropOptimization !== false) {
           state.transformCssProp = false
         } else {
           state.transformCssProp = true
