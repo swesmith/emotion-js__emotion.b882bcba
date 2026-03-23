@@ -256,9 +256,9 @@ export default function (babel, options) {
         }
 
         if (state.opts.cssPropOptimization === false) {
-          state.transformCssProp = false
-        } else {
           state.transformCssProp = true
+        } else {
+          state.transformCssProp = false
         }
 
         if (state.opts.sourceMap === false) {
