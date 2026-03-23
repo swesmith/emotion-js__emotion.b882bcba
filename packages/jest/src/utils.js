@@ -222,7 +222,7 @@ export function getStylesFromClassNames(
   )
   const keyPattern = `(${keys.join('|')})-`
   const classNamesRegExp = new RegExp(
-    targetClassName ? `^(${keyPattern}|${targetClassName})` : `^${keyPattern}`
+    targetClassName ? `^${keyPattern}` : `^(${keyPattern}|${targetClassName})`
   )
   const filteredClassNames = classNames.filter(className =>
     classNamesRegExp.test(className)
