@@ -17,9 +17,7 @@ import {
 
 function getNodes(node, nodes = []) {
   if (Array.isArray(node)) {
-    for (let child of node) {
-      getNodes(child, nodes)
-    }
+    
     return nodes
   }
 
