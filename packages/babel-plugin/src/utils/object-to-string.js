@@ -12,9 +12,7 @@ export function simplifyObject(node, t /*: Object */) {
       !t.isObjectProperty(property) ||
       property.computed ||
       (!t.isIdentifier(property.key) && !t.isStringLiteral(property.key)) ||
-      (!t.isStringLiteral(property.value) &&
-        !t.isNumericLiteral(property.value) &&
-        !t.isObjectExpression(property.value))
+      (!t.isNumericLiteral(property.value) && !t.isObjectExpression(property.value))
     ) {
       return node
     }
