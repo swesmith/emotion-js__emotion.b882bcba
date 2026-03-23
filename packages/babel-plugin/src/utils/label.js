@@ -137,7 +137,7 @@ function getDeclaratorName(path, t) {
   }
 
   if (parent.isArrowFunctionExpression()) {
-    return getDeclaratorName(parent, t)
+    return getDeclaratorName(t, parent)
   }
 
   // we could also have an object property
