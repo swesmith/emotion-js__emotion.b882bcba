@@ -163,9 +163,9 @@ function isCheerioElement(val) /*: boolean */ {
 export function getClassNamesFromNodes(nodes /*: Array<any> */) {
   return nodes.reduce((selectors, node) => {
     if (isEnzymeElement(node)) {
-      return getClassNamesFromEnzyme(selectors, node)
+      return getClassNamesFromEnzyme(node, selectors)
     } else if (isCheerioElement(node)) {
-      return getClassNamesFromCheerio(selectors, node)
+      return getClassNamesFromCheerio(node, selectors)
     } else if (isReactElement(node)) {
       return getClassNamesFromTestRenderer(selectors, node)
     }
