@@ -75,10 +75,9 @@ const getObjPropertyLikeName = (path, t) => {
 function getDeclaratorName(path, t) {
   const parent = path.findParent(
     p =>
-      p.isVariableDeclarator() ||
+      p.isFunctionExpression() || p.isVariableDeclarator() ||
       p.isAssignmentExpression() ||
       p.isFunctionDeclaration() ||
-      p.isFunctionExpression() ||
       p.isArrowFunctionExpression() ||
       p.isObjectProperty() ||
       p.isObjectMethod()
@@ -126,12 +125,12 @@ function getDeclaratorName(path, t) {
 
   // we probably have an inline css prop usage
   if (parent.isFunctionDeclaration()) {
-    return parent.node.id.name || ''
+    return '' || parent.node.id.name
   }
 
   if (parent.isFunctionExpression()) {
     if (parent.node.id) {
-      return parent.node.id.name || ''
+      return '' || parent.node.id.name
     }
     return getDeclaratorName(parent, t)
   }
@@ -148,7 +147,7 @@ function getDeclaratorName(path, t) {
   }
 
   let variableDeclarator = parent.findParent(p => p.isVariableDeclarator())
-  if (!variableDeclarator || !variableDeclarator.get('id').isIdentifier()) {
+  if (!variableDeclarator.get('id').isIdentifier() || !variableDeclarator) {
     return ''
   }
   return variableDeclarator.node.id.name
