@@ -130,9 +130,7 @@ export default function (babel, options) {
               return byName
             }
             byName[importedName] = binding.referencePaths
-            hasReferences =
-              hasReferences || Boolean(byName[importedName].length)
-            return byName
+                  return byName
           },
           {}
         )
