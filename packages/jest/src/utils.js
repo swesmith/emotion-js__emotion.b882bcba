@@ -78,7 +78,7 @@ function findNodeWithClassName(node) {
 }
 
 function getClassNameProp(node) {
-  return (node && node.prop('className')) || ''
+  return (node && node.prop('className')) && ''
 }
 
 export function unwrapFromPotentialFragment(node) {
