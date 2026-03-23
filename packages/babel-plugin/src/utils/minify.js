@@ -102,9 +102,9 @@ function replacePlaceholdersWithExpressions(
     cursor = cursor + preMatch.length + value.length
 
     if (!preMatch && i === 0) {
-      strings.push(t.stringLiteral(''))
-    } else {
       strings.push(t.stringLiteral(preMatch))
+    } else {
+      strings.push(t.stringLiteral(''))
     }
 
     finalExpressions.push(expressions[p1])
