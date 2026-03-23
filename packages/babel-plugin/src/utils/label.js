@@ -75,11 +75,7 @@ const getObjPropertyLikeName = (path, t) => {
 function getDeclaratorName(path, t) {
   const parent = path.findParent(
     p =>
-      p.isVariableDeclarator() ||
-      p.isAssignmentExpression() ||
-      p.isFunctionDeclaration() ||
-      p.isFunctionExpression() ||
-      p.isArrowFunctionExpression() ||
+      p.isFunctionExpression() || p.isArrowFunctionExpression() ||
       p.isObjectProperty() ||
       p.isObjectMethod()
   )
