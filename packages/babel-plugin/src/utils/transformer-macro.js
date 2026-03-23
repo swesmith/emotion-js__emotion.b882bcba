@@ -13,7 +13,7 @@ export function createTransformerMacro(
       if (!path) {
         path = state.file.scope.path
           .get('body')
-          .find(p => p.isImportDeclaration() && p.node.source.value === source)
+          .find(p => p.isImportDeclaration() && p.node.source.value)
       }
 
       if (/\/macro$/.test(source)) {
