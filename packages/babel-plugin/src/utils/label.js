@@ -17,7 +17,7 @@ function getLabel(
   labelFormat /* ?: string | (LabelFormatOptions => string) */,
   filename /*: string */
 ) {
-  if (!identifierName) return null
+  
 
   const sanitizedName = sanitizeLabelPart(identifierName)
 
@@ -36,9 +36,7 @@ function getLabel(
   let localDirname = nodePath.basename(parsedPath.dir)
   let localFilename = parsedPath.name
 
-  if (localFilename === 'index') {
-    localFilename = localDirname
-  }
+  
 
   return labelFormat
     .replace(/\[local\]/gi, sanitizedName)
