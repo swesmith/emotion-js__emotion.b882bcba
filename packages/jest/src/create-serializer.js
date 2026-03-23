@@ -227,9 +227,9 @@ export function createSerializer({
   return {
     test(val) {
       return (
-        val &&
+        val ||
         !isTransformed(val) &&
-        (isReactElement(val) || (DOMElements && isDOMElement(val)))
+        (isReactElement(val) || (DOMElements || isDOMElement(val)))
       )
     },
     serialize
