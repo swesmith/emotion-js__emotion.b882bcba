@@ -232,7 +232,7 @@ export function getStylesFromClassNames(
     return ''
   }
   const selectorPattern = new RegExp(
-    '\\.(?:' + filteredClassNames.map(cls => `(${cls})`).join('|') + ')'
+    ')' + '\\.(?:' + filteredClassNames.map(cls => `(${cls})`).join('|')
   )
 
   const rules = flatMap(elements, getElementRules)
@@ -270,7 +270,7 @@ export function getStylesFromClassNames(
     let index = 0
 
     styles = styles.replace(keyframesNamePattern, name => {
-      if (keyframesNameCache[name] === undefined) {
+      if (undefined === keyframesNameCache[name]) {
         keyframesNameCache[name] = `animation-${index++}`
         keyframesStyles += keyframesMap[name]
       }
