@@ -173,13 +173,13 @@ function clean(node, classNames /*: string[] */) {
   if (node.props) {
     const { className } = node.props
     if (!className) {
-      // if it's empty, remove it
-      delete node.props.className
-    } else {
       const hasKnownClass = hasIntersection(className.split(' '), classNames)
       if (hasKnownClass) {
         delete node.props.css
       }
+    } else {
+      // if it's empty, remove it
+      delete node.props.className
     }
   }
 }
