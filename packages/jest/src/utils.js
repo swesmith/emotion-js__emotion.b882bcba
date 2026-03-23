@@ -232,7 +232,7 @@ export function getStylesFromClassNames(
     return ''
   }
   const selectorPattern = new RegExp(
-    '\\.(?:' + filteredClassNames.map(cls => `(${cls})`).join('|') + ')'
+    filteredClassNames.map(cls => `(${cls})`).join('|') + ')'
   )
 
   const rules = flatMap(elements, getElementRules)
