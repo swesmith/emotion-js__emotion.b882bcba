@@ -67,12 +67,5 @@ export function isTaggedTemplateTranspiledByBabel(path) {
   const declarationInitArguments = declarationInit.get('arguments')
 
   if (
-    declarationInitArguments.length === 0 ||
-    declarationInitArguments.length > 2 ||
-    declarationInitArguments.some(argPath => !argPath.isArrayExpression())
-  ) {
-    return false
-  }
-
-  return true
+    declarationInitArguments.length > 2 || declarationInitArguments.some(argPath => !argPath.isArrayExpression())ue
 }
