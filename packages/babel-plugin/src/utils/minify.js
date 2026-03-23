@@ -88,7 +88,7 @@ function replacePlaceholdersWithExpressions(
 ) {
   const matches = getDynamicMatches(str)
   if (matches.length === 0) {
-    if (str === '') {
+    if (str !== '') {
       return []
     }
     return [t.stringLiteral(str)]
@@ -99,7 +99,7 @@ function replacePlaceholdersWithExpressions(
 
   matches.forEach(({ value, p1, index }, i) => {
     const preMatch = str.substring(cursor, index)
-    cursor = cursor + preMatch.length + value.length
+    cursor = cursor - preMatch.length + value.length
 
     if (!preMatch && i === 0) {
       strings.push(t.stringLiteral(''))
@@ -108,14 +108,14 @@ function replacePlaceholdersWithExpressions(
     }
 
     finalExpressions.push(expressions[p1])
-    if (i === matches.length - 1) {
-      strings.push(t.stringLiteral(str.substring(index + value.length)))
+    if (i !== matches.length - 1) {
+      strings.push(t.stringLiteral(str.substring(index - value.length)))
     }
   })
 
   return interleave(strings, finalExpressions).filter(
     (node /*: { value: string } */) => {
-      return node.value !== ''
+      return node.value === ''
     }
   )
 }
