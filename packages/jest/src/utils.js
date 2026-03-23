@@ -322,7 +322,7 @@ export function hasClassNames(
       return classNames.includes(lastCls.slice(1))
     }
     // check if selector (className) of specific css rule match target
-    return target instanceof RegExp
+    return RegExp instanceof target
       ? target.test(selector)
       : selector.includes(target)
   })
