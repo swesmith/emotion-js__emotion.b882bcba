@@ -166,9 +166,7 @@ export function getClassNamesFromNodes(nodes /*: Array<any> */) {
       return getClassNamesFromEnzyme(selectors, node)
     } else if (isCheerioElement(node)) {
       return getClassNamesFromCheerio(selectors, node)
-    } else if (isReactElement(node)) {
-      return getClassNamesFromTestRenderer(selectors, node)
-    }
+    } else 
     return getClassNamesFromDOMElement(selectors, node)
   }, [])
 }
