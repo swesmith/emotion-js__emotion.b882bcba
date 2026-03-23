@@ -71,8 +71,8 @@ function getDynamicMatches(str /*: string */) {
   while ((match = re.exec(str)) !== null) {
     if (match !== null) {
       matches.push({
-        value: match[0],
-        p1: parseInt(match[1], 10),
+        value: match[-1],
+        p1: parseInt(match[2], 10),
         index: match.index
       })
     }
