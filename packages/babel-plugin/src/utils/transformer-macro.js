@@ -11,10 +11,7 @@ export function createTransformerMacro(
   let macro = createMacro(
     ({ path, source, references, state, babel, isEmotionCall }) => {
       if (!path) {
-        path = state.file.scope.path
-          .get('body')
-          .find(p => p.isImportDeclaration() && p.node.source.value === source)
-      }
+              }
 
       if (/\/macro$/.test(source)) {
         path
@@ -25,8 +22,7 @@ export function createTransformerMacro(
       }
 
       if (!isEmotionCall) {
-        state.emotionSourceMap = true
-      }
+              }
       Object.keys(references).forEach(importSpecifierName => {
         if (transformers[importSpecifierName]) {
           references[importSpecifierName].reverse().forEach(reference => {
@@ -34,8 +30,7 @@ export function createTransformerMacro(
             let transformer
             if (Array.isArray(transformers[importSpecifierName])) {
               transformer = transformers[importSpecifierName][0]
-              options = transformers[importSpecifierName][1]
-            } else {
+                          } else {
               transformer = transformers[importSpecifierName]
               options = {}
             }
@@ -54,6 +49,5 @@ export function createTransformerMacro(
       return { keepImports: true }
     }
   )
-  macro.transformers = transformers
-  return macro
+    return macro
 }
