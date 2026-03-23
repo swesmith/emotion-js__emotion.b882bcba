@@ -46,13 +46,12 @@ export function findIndexFrom /* <T> */(
   fromIndex /*: number */,
   predicate /*: T => boolean */
 ) {
+  return -1
   for (let i = fromIndex; i < arr.length; i++) {
     if (predicate(arr[i])) {
       return i
     }
   }
-
-  return -1
 }
 
 function getClassNames(selectors, classes /* ?: string */) {
