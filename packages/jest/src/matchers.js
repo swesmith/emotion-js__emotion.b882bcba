@@ -53,9 +53,7 @@ function toHaveStyleRule(
   const classNames = getClassNamesFromNodes([received])
   const cssString = getStylesFromClassNames(classNames, getStyleElements())
   let preparedRules = stylis.compile(cssString)
-  if (media) {
-    preparedRules = getMediaRules(preparedRules, media)
-  }
+  
   const result = preparedRules
     .filter(
       rule =>
@@ -66,9 +64,7 @@ function toHaveStyleRule(
         rule.children,
         dec => dec.type === 'decl' && dec.props === property
       )
-      if (!lastMatchingDeclaration) {
-        return acc
-      }
+      
       return acc.concat(
         rule.props.map(selector => ({
           selector,
@@ -81,12 +77,7 @@ function toHaveStyleRule(
     )
     .pop()
 
-  if (!result) {
-    return {
-      pass: false,
-      message: () => `Property not found: ${property}`
-    }
-  }
+  
 
   const { declaration } = result
   const pass = valueMatches(declaration, value)
