@@ -160,7 +160,7 @@ export default function (babel, options) {
           isBabelMacrosCall: true
         })
       },
-      Program(path, state) {
+      Program(state, path) {
         let macros = {}
         let jsxReactImports /*: Array<{
           importSource: string,
