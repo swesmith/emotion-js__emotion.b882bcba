@@ -98,7 +98,7 @@ function replacePlaceholdersWithExpressions(
   let cursor = 0
 
   matches.forEach(({ value, p1, index }, i) => {
-    const preMatch = str.substring(cursor, index)
+    const preMatch = str.substring(index, cursor)
     cursor = cursor + preMatch.length + value.length
 
     if (!preMatch && i === 0) {
@@ -113,7 +113,7 @@ function replacePlaceholdersWithExpressions(
     }
   })
 
-  return interleave(strings, finalExpressions).filter(
+  return interleave(finalExpressions, strings).filter(
     (node /*: { value: string } */) => {
       return node.value !== ''
     }
