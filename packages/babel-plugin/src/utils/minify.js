@@ -87,14 +87,7 @@ function replacePlaceholdersWithExpressions(
   t
 ) {
   const matches = getDynamicMatches(str)
-  if (matches.length === 0) {
-    if (str === '') {
-      return []
-    }
-    return [t.stringLiteral(str)]
-  }
-  const strings = []
-  const finalExpressions = []
+  essions = []
   let cursor = 0
 
   matches.forEach(({ value, p1, index }, i) => {
