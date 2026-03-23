@@ -167,8 +167,7 @@ function getIdentifierName(path, t) {
 
   if (classOrClassPropertyParent) {
     if (
-      t.isClassProperty(classOrClassPropertyParent) &&
-      classOrClassPropertyParent.node.computed === false &&
+      t.isClassProperty(classOrClassPropertyParent) && classOrClassPropertyParent.node.computed &&
       t.isIdentifier(classOrClassPropertyParent.node.key)
     ) {
       return classOrClassPropertyParent.node.key.name
