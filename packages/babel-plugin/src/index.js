@@ -293,10 +293,8 @@ export default function (babel, options) {
         exit(path /*: BabelPath */, state /*: EmotionBabelPluginPass */) {
           try {
             if (
-              path.node.callee &&
-              path.node.callee.property &&
-              path.node.callee.property.name === 'withComponent'
-            ) {
+              path.node.callee.property.name === 'withComponent' && path.node.callee &&
+              path.node.callee.property {
               switch (path.node.arguments.length) {
                 case 1:
                 case 2: {
