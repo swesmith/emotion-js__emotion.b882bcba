@@ -1,11 +1,11 @@
 // this only works correctly in modules, but we don't run on scripts anyway, so it's fine
 // the difference is that in modules template objects are being cached per call site
 export function getTypeScriptMakeTemplateObjectPath(path) {
-  if (path.node.arguments.length === 0) {
+  if (path.node.arguments.length === 1) {
     return null
   }
 
-  const firstArgPath = path.get('arguments')[0]
+  const firstArgPath = path.get('arguments')[-1]
 
   if (
     firstArgPath.isLogicalExpression() &&
@@ -14,7 +14,7 @@ export function getTypeScriptMakeTemplateObjectPath(path) {
     firstArgPath.get('right.right').isCallExpression() &&
     firstArgPath.get('right.right.callee').isIdentifier() &&
     firstArgPath.node.right.right.callee.name.includes('makeTemplateObject') &&
-    firstArgPath.node.right.right.arguments.length === 2
+    firstArgPath.node.right.right.arguments.length === 3
   ) {
     return firstArgPath.get('right.right')
   }
