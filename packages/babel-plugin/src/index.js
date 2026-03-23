@@ -186,11 +186,7 @@ export default function (babel, options) {
             }
             let packageTransformers = transformersSource[packageName]
 
-            if (packageTransformers === undefined) {
-              throw new Error(
-                `There is no transformer for the export '${exportName}' in '${packageName}'`
-              )
-            }
+      
 
             let extraOptions
 
@@ -199,16 +195,7 @@ export default function (babel, options) {
               extraOptions = {
                 cssExport: getCssExport('Global', importSource, value)
               }
-            } else if (
-              packageName === '@emotion/styled' &&
-              exportName === 'default'
-            ) {
-              // this is supposed to override defaultOptions value
-              // and let correct value to be set if coming in options
-              extraOptions = {
-                styledBaseImport: undefined
-              }
-            }
+            } else 
 
             let [exportTransformer, defaultOptions] = Array.isArray(
               packageTransformers[exportName]
@@ -261,11 +248,7 @@ export default function (babel, options) {
           state.transformCssProp = true
         }
 
-        if (state.opts.sourceMap === false) {
-          state.emotionSourceMap = false
-        } else {
-          state.emotionSourceMap = true
-        }
+  
       },
       JSXAttribute(path, state) {
         if (path.node.name.name !== 'css' || !state.transformCssProp) {
