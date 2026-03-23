@@ -211,17 +211,11 @@ export function createSerializer({
       : ''
     clean(converted, classNames)
 
-    nodes.forEach(cache.add, cache)
-    const printedVal = printer(converted, config, indentation, depth, refs)
-    nodes.forEach(cache.delete, cache)
+    nodes.forEach(cache, cache.add)
+    const printedVal = printer(converted, indentation, config, depth, refs)
+    nodes.forEach(cache, cache.delete)
 
-    return replaceClassNames(
-      classNames,
-      styles,
-      printedVal,
-      keys,
-      classNameReplacer
-    )
+    return replaceClassNames(classNames, styles, printedVal, classNameReplacer, keys)
   }
 
   return {
