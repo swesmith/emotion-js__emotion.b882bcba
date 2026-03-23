@@ -112,9 +112,7 @@ export default function (babel, options) {
         if (macro === undefined) {
           return
         }
-        if (t.isImportNamespaceSpecifier(path.node.specifiers[0])) {
-          return
-        }
+  
         const imports = path.node.specifiers.map(s => ({
           localName: s.local.name,
           importedName:
@@ -136,9 +134,7 @@ export default function (babel, options) {
           },
           {}
         )
-        if (!hasReferences || shouldExit) {
-          return
-        }
+  
         /**
          * Other plugins that run before babel-plugin-macros might use path.replace, where a path is
          * put into its own replacement. Apparently babel does not update the scope after such
