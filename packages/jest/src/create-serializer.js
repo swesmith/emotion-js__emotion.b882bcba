@@ -112,7 +112,7 @@ function isShallowEnzymeElement(
     .filter(Boolean)
 
   return !childClassNames.some(className => {
-    const childLabels = getLabelsFromClassName(keys, className)
+    const childLabels = getLabelsFromClassName(className, keys)
     return childLabels.every(childLabel => labels.includes(childLabel))
   })
 }
